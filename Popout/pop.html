@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purna Ganji</title>
+  <link rel="stylesheet" href="hex.css">
+</head>
+
+<body>
+<div class="hex-grid">
+    <div class="hex-cell">One</div>
+    <div class="hex-cell">Two</div>
+    <div class="hex-cell">Three</div>
+    <div class="hex-cell">Four</div>
+    <div class="hex-cell">Five</div>
+    <div class="hex-cell">Six</div>
+    <div class="hex-cell">Seven</div>
+    <div class="hex-cell">Eight</div>
+    <div class="hex-cell">Nine</div>
+  </div>
+
+  <style>
+    body {
+      background: #111;
+      margin: 0;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .hex-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 120px);
+      grid-template-rows: repeat(3, 104px);
+      gap: 5px;
+      position: relative;
+    }
+
+    .hex-cell {
+      width: 120px;
+      height: 104px;
+      background: #00bcd4;
+      clip-path: polygon(
+        50% 0%,
+        93% 25%,
+        93% 75%,
+        50% 100%,
+        7% 75%,
+        7% 25%
+      );
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .hex-cell:hover {
+      background: #ff4081;
+    }
+
+    /* Adjust position of alternate rows */
+    .hex-cell:nth-child(4),
+    .hex-cell:nth-child(5),
+    .hex-cell:nth-child(6) {
+      transform: translateX(60px);
+    }
+  </style>
+
+<footer>
+  <p>Thanks to <a href="https://css-tricks.com/snippets/css/complete-guide-grid/">CSS-Tricks</a>, <a href="http://csshexagon.com/">CSS Hexagon, Please</a> and <a href="https://simpleicons.org/">Simple Icons</a>.</p>
+</footer>
+
+</body>
+</html>

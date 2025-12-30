@@ -1,0 +1,153 @@
+:root {
+    --chex-width: 120px;
+    --hex-width: 100px;
+    --chex-height: 115px;
+    --hex-between: 10px;
+  --hex-transition: all .2s ease;
+    /* Colors */
+  --color-arcgis:      #2C7AC3;
+  --color-envi:        #007B85;
+  --color-hex-default: #000000;
+  --color-hex-hover:   #FFFFFF;
+  --color-hex-glow: #00ffff; /* Tron blue */
+  --color-css:         #1572B6;
+  --color-sql:         #336791;
+  --color-mysql:       #4479A1;
+  --color-git:         #F14E32;
+  --color-html:        #E34F26;
+  --color-javascript:  #F7DF1E;
+  --color-java:        #007396;
+  --color-meteor:      #DE4F4F;
+  --color-python:      #3776AB;
+  --color-active-directory: #003366;
+  --color-service-now:      #00b0a1;
+  --color-mulesoft:         #0a6b9c;
+  --color-google-workspace: #4285F4;
+  --color-google-earth:     #3b9cdd62;
+  --color-adobe:            #ff000037;
+  --color-zoom:             #0B5CFF;
+  --color-gmail:       #EA4335;
+  --color-calendar:    #4285F4;
+  --color-colab:       #F9AB00;
+  --color-gcloud:      #4286f467;
+  --color-drive:       #4285F4;
+  --color-docs:        #4285F4;
+  --color-gemini:      #8e75b263;
+  --color-chrome:      #4286f441;
+  --color-forms:       #7148b971;
+  --color-photos:      #4286f488;
+  --color-sheets:      #34a85386;
+  --color-scholar:     #4286f482;
+  --color-jupyter:     #fa600156;
+  --color-vscode:      #0c80ce54;
+  --color-flask:       #d1cbcb69;
+  --color-copilot: #2525b06d;
+  --color-powerpoint: #b7462aa2;
+  --color-word: #185abd;
+  --color-excel: #21734681;
+  --color-outlook: #0072C6;
+  --color-teams: #6264a78c;
+  --color-vpn: #008273;
+  --color-sharepoint: #0078d483;
+  --color-windows: #00abef75;
+  --color-edge: #0076d789;
+  --color-brave: #fb552bfc;
+  --color-linux: #fcc624;
+  --color-remote-desktop: #0072C6;     /* Windows RDP Blue */
+  --color-teamdynamix: #0082C9;        /* TeamDynamix blue */
+  --color-pytorch: #EE4C2C;
+  --color-arcpy: #1E4D2B; /* Dark green tone for ArcPy */
+  --color-chatgpt: #10a37f;
+  --color-deepseek: #522ab9b9;
+    --color-github:     #18171731;
+  --color-instagram:  #ff006a8c;
+  --color-facebook:   #0866FF;
+  --color-linkedin:   #0076b580;
+  --color-whatsapp:   #25D366;
+}
+.hex-img {
+  width: 74px;
+  height: 74px;
+  object-fit: contain; /* This will "cover" the hexagon */
+  object-position: center;
+  position: relative;
+  display: block;
+  margin: 0 auto; 
+  z-index: 0;
+}
+.course-hexagon-container {
+  display: grid;
+  grid-template-columns: repeat(4, 110px); /* Matches hexagon width */
+  grid-auto-rows: 95px; /* Adjusted to move items upward slightly */
+  grid-gap: 0px 2px; /* Tighten horizontal gaps */
+  margin-top: -10px; /* Shift whole grid upward */
+  padding-bottom: 20px;
+  position: relative;
+}
+.course-hexagon {
+    width: var(--chex-width);
+    height: var(--chex-height);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    fill: white;
+    transition: var(--hex-transition);
+    clip-path: polygon(
+    50% 0%,
+    93% 25%,
+    93% 75%,
+    50% 100%,
+    7% 75%,
+    7% 25%
+    );
+    position: relative;
+  overflow: visible;
+ background-color: rgba(0, 255, 255, 0.3);
+}
+
+.course-hexagon:nth-child(8n + 5),
+.course-hexagon:nth-child(8n + 6),
+.course-hexagon:nth-child(8n + 7),
+.course-hexagon:nth-child(8n + 8) {
+  margin-left: calc(var(--hex-width) / 2 + var(--hex-between) / 2);
+}
+
+.course-hexagon > svg {
+  height: 75%;
+  transition: var(--hex-transition);
+}
+
+.hex-label {
+  display: block;
+  position: absolute;
+  top: 50%;
+  left: 110%; /* pushes it to the right side */
+  transform: translateY(-50%);
+  background: rgba(3, 255, 255, 0.932);
+  color: #ff003c;;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  font-size: 0.95rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.course-hexagon:hover .hex-label
+{
+  display: block;
+  animation: fadeIn 0.2s ease-out;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-50%) translateX(10px); }
+  to { opacity: 1; transform: translateY(-50%) translateX(0); }
+}
+.course-hexagon:hover {
+  border-color: #00ffff;
+  box-shadow: 0 0 10px #00ffff, 0 0 20px #00ffff, 0 0 30px #00ffff;
+  background: rgba(255, 225, 0, 0.473); /* brighter glass on hover */
+  color: white;
+  cursor: default;
+  background-color: var(--color-hex-hover);
+}

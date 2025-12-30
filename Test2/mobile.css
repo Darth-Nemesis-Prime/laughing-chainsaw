@@ -1,0 +1,213 @@
+/* ---------------------------
+   MOBILE/TABLET OVERRIDES
+   --------------------------- */
+
+/* Global type + spacing */
+:root {
+  --tap-gap: 12px;
+}
+
+.section-title { font-size: clamp(1.6rem, 3.5vw, 2.2rem); }
+
+/* Reduce hero/photo sizes on small screens */
+@media (max-width: 768px) {
+  .hero-heading { font-size: clamp(1.8rem, 6vw, 2.4rem); }
+  .hero-subheading { font-size: 1rem; }
+  .hero-profile-pic { width: 200px; height: 200px; border-width: 8px; }
+}
+@media (max-width: 480px) {
+  .hero-profile-pic { width: 160px; height: 160px; border-width: 6px; }
+}
+
+/* ---------- NAV (header/nav.css) ---------- */
+@media (max-width: 900px) {
+  header { padding: 6px 0; }
+  nav { padding: 8px 10px; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  nav ul { gap: 14px; flex-wrap: nowrap; }
+  nav ul li a { font-size: .95rem; padding: 8px 10px; }
+}
+@media (max-width: 520px) {
+  nav ul { gap: 10px; }
+  nav ul li a { font-size: .9rem; padding: 7px 9px; }
+}
+
+/* ---------- CONTACT / REFERENCES (contact.css) ---------- */
+@media (max-width: 960px) {
+  .contact-flex-container { flex-direction: column; gap: 24px; }
+  .contactbox { padding: 22px; max-width: 100%; }
+}
+@media (max-width: 600px) {
+  .project-image-wrapper { height: 200px; }
+  .project-title { font-size: 1.1rem; }
+  .project-description { font-size: .95rem; }
+  /* Reference card stacks photo on top with tighter grid */
+  .reference-item { flex-direction: column; align-items: center; text-align: center; }
+  .reference-photo img { width: 160px; height: 160px; }
+  .reference-details {
+    grid-template-columns: 90px 1fr;
+    gap: 6px 8px;
+    width: 100%;
+    max-width: 520px;
+  }
+  .reference-header { margin-bottom: 6px; }
+}
+
+/* ---------- SOCIAL HONEYCOMB (socialmedia.css) ---------- */
+@media (max-width: 1024px) {
+  .honeycomb-grid { min-width: 0; max-width: 100%; margin-left: 0; }
+}
+@media (max-width: 700px) {
+  .social-honeycomb { justify-content: center; transform: translateY(24px); }
+  .social-hexagon { margin: 40px 12px 52px; max-width: 180px; height: 100px; }
+  .social-hexagon::before,
+  .social-hexagon::after { width: 100%; height: 200%; }
+}
+
+/* ---------- SKILLS HEXES (hex.css) ---------- */
+/* Tablet: slightly smaller hexes, cancel stagger offsets */
+@media (max-width: 900px) {
+  :root { --hex-width: 96px; --hex-between: 8px; }
+  .hexagon-container { grid-template-columns: repeat(3, var(--hex-width)); }
+  .hexagon:nth-child(8n + 5),
+  .hexagon:nth-child(8n + 6),
+  .hexagon:nth-child(8n + 7),
+  .hexagon:nth-child(8n + 8) { margin-left: 0 !important; }
+}
+/* Phone: even tighter grid */
+@media (max-width: 520px) {
+  :root { --hex-width: 84px; --hex-between: 6px; }
+  .hexagon-container { grid-template-columns: repeat(3, var(--hex-width)); grid-gap: var(--hex-between); }
+  .hex-img { width: 60px; height: 60px; }
+  .hex-label { left: 50%; transform: translate(-50%, -8px); top: 100%; } /* move labels below */
+}
+
+/* Course hexes (your clip-path ones) */
+@media (max-width: 900px) {
+  .course-hexagon-container {
+    grid-template-columns: repeat(3, 100px);
+    grid-auto-rows: 90px;
+    grid-gap: 6px 12px;
+    margin-top: -10px;
+  }
+  .course-hexagon { width: 120px; height: 100px; padding: 8px; }
+}
+@media (max-width: 520px) {
+  .course-hexagon-container {
+    grid-template-columns: repeat(2, 120px);
+    grid-auto-rows: 100px;
+    grid-gap: 8px 12px;
+  }
+}
+
+/* ---------- PROJECTS GRID (cards in grid-three-columns/test3.css) ---------- */
+@media (max-width: 1200px) {
+  .grid-three-columns { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 720px) {
+  .grid-three-columns { grid-template-columns: 1fr; }
+  .project-image-wrapper { height: 220px; }
+}
+@media (max-width: 480px) {
+  .project-image-wrapper { height: 180px; }
+}
+
+/* ---------- POPUP (already partly responsive in test3.css) ---------- */
+@media (max-width: 600px) {
+  .popup { right: 8px; left: 8px; width: auto; max-width: none; }
+}
+
+/* ---------- FOOTER small tweaks ---------- */
+@media (max-width: 520px) {
+  footer { font-size: .85rem; padding: 14px 0; }
+}
+@media (max-width: 480px) {
+  :root {
+    --hex-width: 44px;
+    --hex-between: 9px;
+    --hex-height: calc(var(--hex-width) / 1.73);
+    --hex-margin: calc(var(--hex-width) / 2);
+    --hex-border: calc(var(--hex-margin) / 1.73);
+  }
+
+  /* Fix 1: Remove left gap on first hexagon */
+  .hexagon-container {
+    grid-template-columns: repeat(4, var(--hex-width));
+    grid-gap: 0 var(--hex-between); /* Horizontal gap only */
+    row-gap: var(--hex-between);
+    justify-content: center; /* Center the grid */
+    padding: 0; /* Remove container padding */
+    margin: 0 calc(var(--hex-between) / 2); /* Balance side margins */
+  }
+
+  /* Fix 2: Eliminate gap between 3rd and 4th hexagons */
+  .hexagon {
+    width: var(--hex-width);
+    height: var(--hex-height);
+    margin: var(--hex-border) 0;
+    /* Negative margin to close horizontal gaps */
+    margin-left: calc(-1 * var(--hex-between) / 2);
+    margin-right: calc(-1 * var(--hex-between) / 2);
+  }
+    .hexagon > img {
+    width: 74% !important;          /* whatever you want on phones */
+    height: 74% !important;
+    object-fit: contain;
+    -webkit-clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+
+  /* Keep icons *inside* the hex shape */
+  .hex-img{
+    width: 64%;                 /* % of hex width – scales with hex */
+    height: 64%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+    margin: 0 auto;
+    /* hard-clip the image to a true hex so it can't bleed */
+    -webkit-clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+
+  /* Labels/tooltips smaller on phones */
+  .hex-label{
+    font-size: .72rem;
+    padding: 3px 8px;
+  }
+
+  /* If you have *text inside hexes* (course hexes etc.) */
+  .course-hexagon{
+    width: 120px;
+    height: 100px;
+    padding: 9px;
+    /* true hex clip so inner text/images cannot escape */
+    -webkit-clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+            clip-path: polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%);
+  }
+  .course-hexagon-text{
+    font-size: .42rem;          /* smaller line height & text */
+    line-height: 1.15;
+    padding: 4px 6px;
+    word-break: normal;
+    hyphens: auto;
+    text-wrap: balance;
+  }
+
+
+  .hexagon:nth-child(8n + 4) {
+    margin-left: calc(-1 * var(--hex-between) / 2) !important;
+    margin-right: calc(-1 * var(--hex-between) / 2) !important;
+  }
+  .hexagon:nth-child(8n + 10),
+  .hexagon:nth-child(8n + 11) {
+    margin-left: calc(-1 * var(--hex-between) / 2) !important;
+    margin-right: calc(-1 * var(--hex-between) / 2) !important;
+  }
+
+.hexagon:nth-child(8n + 5),
+.hexagon:nth-child(8n + 6),
+.hexagon:nth-child(8n + 7),
+.hexagon:nth-child(8n + 8) {
+  margin-left: calc(var(--hex-width) / 2 + var(--hex-between) / 2);
+}
+}
